@@ -1,0 +1,26 @@
+﻿<Window x:Class="BankomatParallel.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Банкомат" Height="350" Width="500">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Баланс:" FontSize="16" FontWeight="Bold"/>
+        <TextBlock Grid.Row="1" x:Name="BalanceText" Text="0" FontSize="24" Foreground="Green"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10">
+            <Button x:Name="DepositBtn" Content="Пополнить на 100" Width="150" Height="40" Margin="5" Click="DepositBtn_Click"/>
+            <Button x:Name="WithdrawBtn" Content="Снять 100" Width="150" Height="40" Margin="5" Click="WithdrawBtn_Click"/>
+        </StackPanel>
+
+        <Button Grid.Row="3" x:Name="StartThreadsBtn" Content="Запустить 10 потоков (гонка)" Height="40" Margin="5" Click="StartThreadsBtn_Click"/>
+
+        <TextBox Grid.Row="4" x:Name="LogTextBox" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Margin="5"/>
+    </Grid>
+</Window>
